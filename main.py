@@ -253,7 +253,7 @@ def masthead(c):
 
 def lead_block(c, top, dry=False):
     kick = Font("sansb", 10)
-    head = Font("serifb", 44)
+    head = Font("serifb", 48)
     deck = Font("serifi", 14)
     body = Font("serif", 11)
 
@@ -263,9 +263,10 @@ def lead_block(c, top, dry=False):
 
     y = top
     if not dry:
-        c.text(M, y + kick.ascent, LEAD_KICKER, kick, ACCENT, tracking=2.4)
-    y += kick.ascent + 9
-    hl = head.lh(1.02)
+        c.rect(M, y, 64, 3, ACCENT)
+        c.text(M, y + kick.ascent + 6, LEAD_KICKER, kick, ACCENT, tracking=2.4)
+    y += kick.ascent + 15
+    hl = head.lh(1.0)
     if not dry:
         c.lines(M, y, head_lines, head, hl, INK)
     y += hl * len(head_lines) + 3

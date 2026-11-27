@@ -13,7 +13,7 @@ FONTS = {
     "sansb":  "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
     "sans":   "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf",
 }
-SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 21, 26, 30, 36, 44, 50]
+SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 21, 26, 30, 36, 44, 48, 50]
 CHARS = [chr(c) for c in range(32, 127)]
 
 
