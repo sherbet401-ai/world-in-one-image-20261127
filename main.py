@@ -387,8 +387,12 @@ def build(path=None, debug=False):
     c.text(W / 2, H - M + 4 + foot.ascent + 3, FOOT, foot, SOFT, tracking=1.2, align="center")
     out = path or os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.png")
     folder = os.path.dirname(out)
-    if folder:
-        os.makedirs(folder, exist_ok=True)
+    if folder and not os.path.isdir(folder):
+        try:
+            os.makedirs(folder, exist_ok=True)
+        except OSError:
+            if not os.path.isdir(folder):
+                raise
     return png_write(out, c)
 
 
